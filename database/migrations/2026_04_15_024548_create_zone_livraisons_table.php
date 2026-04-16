@@ -1,0 +1,36 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+class CreateZoneLivraisonsTable extends Migration
+{
+    /**
+     * Run the migrations.
+     *
+     * @return void
+     */
+   public function up()
+{
+    Schema::create('zone_livraisons', function (Blueprint $table) {
+        $table->id();
+        $table->string('nom');
+        $table->string('nomZone');
+        $table->double('taxeLivraison');
+        $table->integer('delaiEstime');
+        $table->string('coordonnees');
+        $table->timestamps();
+    });
+}
+
+    /**
+     * Reverse the migrations.
+     *
+     * @return void
+     */
+    public function down()
+    {
+        Schema::dropIfExists('zone_livraisons');
+    }
+}
